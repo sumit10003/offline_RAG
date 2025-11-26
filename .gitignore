@@ -1,0 +1,20 @@
+﻿# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+
+# Environment files
+.env
+.env.example
+
+# Large data, models, and vector stores
+admin_data/
+models/
+vector_store/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/

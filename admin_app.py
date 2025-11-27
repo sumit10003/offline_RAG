@@ -7,6 +7,7 @@ os.environ["HUGGING_FACE_HUB_OFFLINE"] = "1"
 import streamlit as st
 from src.admin import AdminManager
 from src.chatbot import RAGChatbot
+from src import config
 
 # Single entry app: choose Admin or User
 st.set_page_config(
@@ -122,7 +123,20 @@ def show_user_ui():
     col1, col2 = st.columns([5, 1])
 
     with col1:
-        user_input = st.text_input("Your question:", placeholder="Type your question here...", key="user_input")
+        user_input = st.text_input(
+            "Your question:", 
+            placeholder="Type your question here...", 
+            key="user_input",
+            max_chars=config.QUERY_CHAR_LIMIT
+        )
+        # Display character counter
+        char_count = len(user_input) if user_input else 0
+        st.markdown(
+            f'<div style="text-align: right; color: white; font-size: 14px; font-weight: 500; margin-top: -10px; margin-bottom: 10px;">'
+            f'📝 {char_count}/{config.QUERY_CHAR_LIMIT} characters'
+            f'</div>',
+            unsafe_allow_html=True
+        )
     with col2:
         send_button = st.button("Send", key="send_button")
 

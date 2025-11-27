@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from src.vectorstore import FaissVectorStore
 from langchain_ollama import ChatOllama
 from langchain_core.messages import HumanMessage
+from src import config
 
 load_dotenv()
 
@@ -31,6 +32,14 @@ class RAGChatbot:
         Get a response to a user query using RAG.
         Returns dict with: answer, sources, follow_up_questions
         """
+        # Validate query length
+        if len(query) > config.QUERY_CHAR_LIMIT:
+            return {
+                "answer": f"Query exceeds maximum character limit of {config.QUERY_CHAR_LIMIT} characters. Current length: {len(query)} characters.",
+                "sources": [],
+                "follow_up_questions": []
+            }
+        
         if self.vectorstore is None:
             return {
                 "answer": "Vector store not initialized. Please contact admin to load documents.",

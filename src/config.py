@@ -26,6 +26,9 @@ SUPPORTED_FORMATS = ["pdf", "txt", "csv", "xlsx", "docx", "json"]
 UI_PAGE_WIDTH = "wide"
 UI_INITIAL_SIDEBAR_STATE = "expanded"
 
+# Query Settings
+QUERY_CHAR_LIMIT = int(os.getenv("QUERY_CHAR_LIMIT", "500"))
+
 print(f"""
 [CONFIG] RAG Chatbot Configuration Loaded:
   - Data Directory: {ADMIN_DATA_DIR}
@@ -34,4 +37,5 @@ print(f"""
   - LLM Model: {LLM_MODEL}
   - Chunk Size: {CHUNK_SIZE}
   - Top-K Results: {TOP_K_RESULTS}
+  - Query Char Limit: {QUERY_CHAR_LIMIT}
 """)
